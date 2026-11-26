@@ -1,0 +1,8 @@
+[settings]
+timeout_seconds = 5
+cert_warning_days = 21
+
+[[checks]]
+name = "example.com"
+hostname = "example.com"
+expected_status = 200

@@ -1,0 +1,13 @@
+[settings]
+timeout_seconds = 5
+cert_warning_days = 21
+
+[[checks]]
+name = "expired cert"
+hostname = "expired.badssl.com"
+expected_status = 200
+
+[[checks]]
+name = "no such domain"
+hostname = "nonexistent-domain-12345.com"
+expected_status = 200

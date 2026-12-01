@@ -10,13 +10,13 @@ def find_problems(dns, https, cert, expected_status, warn_days):
 	problems = []
 	if dns["result"] != "ok":
 		problems.append("DNS: " + dns["result"])
-	if https["result"] != "ok":
+	if https["result"] not in ("ok", "not_checked"):
 		problems.append("HTTPS: " + https["result"])
-	elif https["status"] != expected_status:
+	elif https["result"] == "ok" and https["status"] != expected_status:
 		problems.append("HTTPS got " + str(https["status"]) + ", expected " + str(expected_status))
-	if cert["result"] != "ok":
+	if cert["result"] not in ("ok", "not_checked"):
 		problems.append("CERT: " + cert["result"])
-	elif cert["days_left"] < warn_days:
+	elif cert["result"] == "ok" and cert["days_left"] < warn_days:
 		problems.append("CERT: expires in " + str(cert["days_left"]) + " days")
 	return problems
 

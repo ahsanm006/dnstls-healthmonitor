@@ -1,7 +1,7 @@
 {
   "hostname": "https-timeout.test",
   "dns": {"result": "ok", "addresses": ["192.0.2.10"]},
-  "https": {"result": "timeout", "status": "timed out"},
+  "https": {"result": "timeout", "error": "timed out"},
   "cert": {"result": "ok", "days_left": 60}
 }
 

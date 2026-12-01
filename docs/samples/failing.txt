@@ -6,7 +6,7 @@ dns-failure.test
 
 https-timeout.test
  DNS: ok
- HTTPS: timeout (status timed out)
+ HTTPS: timeout
  CERT: ok (60 days left)
  PROBLEMS: HTTPS: timeout
 

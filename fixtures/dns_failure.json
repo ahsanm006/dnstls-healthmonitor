@@ -1,6 +1,6 @@
 {
- "hostname": "healthy.test",
- "dns": {"result": "nxdomain", "addresses": ["192.0.2.10"]},
- "https": {"result": "ok", "status": 200},
- "cert": {"days_left": 60}
+ "hostname": "dns-failure.test",
+ "dns": {"result": "nxdomain", "addresses": []},
+ "https": {"result": "not_checked"},
+ "cert": {"result": "not_checked", "days_left": null}
 }

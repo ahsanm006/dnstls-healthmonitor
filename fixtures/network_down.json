@@ -2,5 +2,5 @@
 "hostname": "network-down.test",
 "dns": {"result": "network_unreachable", "addresses": []},
 "https": {"result": "not_checked"},
-"cert": {"days_left": null}
+"cert": {"result": "not_checked", "days_left": null}
 }

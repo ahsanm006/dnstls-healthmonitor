@@ -56,19 +56,36 @@ def print_report(reports):
 			print(" All good")
 		print()
 
+def report_from_fixture(path, expected_status, warn_days):
+	with open(path) as f:
+		data = json.load(f)
+	problems = find_problems(data["dns"], data["https"], data["cert"], expected_status, warn_days)
+	return {
+		"name": data["hostname"],
+		"hostname": data["hostname"],
+		"dns": data["dns"],
+		"https": data["https"],
+		"cert": data["cert"],
+		"problems": problems,
+		}
+
 if __name__ == "__main__":
 	args = sys.argv[1:]
 	as_json = "--json" in args
+	use_fixtures = "--fixture" in args
 	paths = [a for a in args if not a.startswith("--")]
-	path = paths[0] if paths else "config/sample.toml"
 
-	try:
-		config = load_config(path)
-	except FileNotFoundError:
-		print("Config file not found: " + path)
-		sys.exit(2)
+	if use_fixtures:
+		reports = [report_from_fixture(p, 200, 21) for p in paths]
+	else:
+		path = paths[0] if paths else "config/sample.toml"
+		try:
+			config = load_config(path)
+		except FileNotFoundError:
+			print("Config file not found: " + path)
+			sys.exit(2)
+		reports = run_checks(config)
 
-	reports = run_checks(config)
 	if as_json:
 		print(json.dumps(reports, indent=2))
 	else:

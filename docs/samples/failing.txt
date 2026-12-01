@@ -1,0 +1,18 @@
+dns-failure.test
+ DNS: nxdomain
+ HTTPS: not_checked
+ CERT: not_checked
+ PROBLEMS: DNS: nxdomain
+
+https-timeout.test
+ DNS: ok
+ HTTPS: timeout (status timed out)
+ CERT: ok (60 days left)
+ PROBLEMS: HTTPS: timeout
+
+cert-expiring.test
+ DNS: ok
+ HTTPS: ok (status 200)
+ CERT: ok (10 days left)
+ PROBLEMS: CERT: expires in 10 days
+

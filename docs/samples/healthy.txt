@@ -1,0 +1,6 @@
+healthy.test
+ DNS: ok
+ HTTPS: ok (status 200)
+ CERT: ok (60 days left)
+ All good
+

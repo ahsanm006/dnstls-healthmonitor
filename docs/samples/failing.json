@@ -1,0 +1,23 @@
+[
+  {
+    "name": "cert-expiring.test",
+    "hostname": "cert-expiring.test",
+    "dns": {
+      "result": "ok",
+      "addresses": [
+        "192.0.2.30"
+      ]
+    },
+    "https": {
+      "result": "ok",
+      "status": 200
+    },
+    "cert": {
+      "result": "ok",
+      "days_left": 10
+    },
+    "problems": [
+      "CERT: expires in 10 days"
+    ]
+  }
+]
